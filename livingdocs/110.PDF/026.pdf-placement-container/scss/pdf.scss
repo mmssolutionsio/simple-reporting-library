@@ -75,16 +75,11 @@ $flow-gap: map.get(srl.$spacer-margins, group, visual-media, all) or 800;
   &.srl-pdf-placement--right > .srl-image > .srl-grid--media {
     width: calc(
       var(--srl-placement-image-width) +
-        var(--srl-pdf-placement-bleed-side, 0pt)
+        var(--srl-pdf-placement-bleed-left, 0pt) +
+        var(--srl-pdf-placement-bleed-right, 0pt)
     );
-  }
-
-  &.srl-pdf-placement--left > .srl-image > .srl-grid--media {
-    margin-left: calc(-1 * var(--srl-pdf-placement-bleed-side, 0pt));
-  }
-
-  &.srl-pdf-placement--right > .srl-image > .srl-grid--media {
-    margin-right: calc(-1 * var(--srl-pdf-placement-bleed-side, 0pt));
+    margin-left: calc(-1 * var(--srl-pdf-placement-bleed-left, 0pt));
+    margin-right: calc(-1 * var(--srl-pdf-placement-bleed-right, 0pt));
   }
 
   &.srl-pdf-placement--top > .srl-image > .srl-image__caption {

@@ -218,35 +218,37 @@ function liftPlacementContainers(): HTMLElement[] {
   for (const placement of document.querySelectorAll<HTMLElement>(
     '.srl-pdf-placement-container.srl-pdf-placement--top, .srl-pdf-placement-container.srl-pdf-placement--bottom',
   )) {
-    const columns = placement.parentElement;
+    const parent = placement.parentElement;
     const image = placement.firstElementChild;
     if (
-      !columns?.matches('.srl-pdf-column-container__content') ||
+      !parent ||
       !image?.matches('.srl-image') ||
       placement.childElementCount !== 1
     )
       continue;
-    const style = window.getComputedStyle(columns);
-    const count = Number(style.getPropertyValue('column-count'));
-    if (count !== 2 && count !== 3) continue;
+    const inColumns = parent.matches('.srl-pdf-column-container__content');
+    if (!inColumns && !parent.matches('.srl-article, .srl-article-root'))
+      continue;
+    const style = inColumns ? window.getComputedStyle(parent) : null;
+    const count = style ? Number(style.getPropertyValue('column-count')) : 1;
+    if (inColumns && count !== 2 && count !== 3) continue;
     const span = image.classList.contains('srl-full-width')
       ? count
       : image.classList.contains('srl-wide-width')
-        ? 2
+        ? Math.min(2, count)
         : 1;
 
     placements.push({
       placement,
       count,
       span,
-      gap: style.getPropertyValue('column-gap'),
+      gap: style?.getPropertyValue('column-gap') ?? '0pt',
     });
   }
 
   const lifted: HTMLElement[] = [];
   for (const { placement, count, span, gap } of placements) {
     const container = outerLayoutContainer(placement);
-    if (!container) continue;
 
     placement.style.setProperty('--srl-pdf-placement-columns', String(count));
     placement.style.setProperty('--srl-pdf-placement-span', String(span));
@@ -255,7 +257,7 @@ function liftPlacementContainers(): HTMLElement[] {
     if (span === count)
       placement.classList.add('srl-pdf-placement-container--full-span');
 
-    liftFigure(placement, container);
+    if (container) liftFigure(placement, container);
     lifted.push(placement);
   }
   return lifted;
@@ -278,17 +280,19 @@ function setPlacementBleed(
       const content = page.getContentRect('pt');
       const trim = page.getTrimRect('pt');
       const top = placement.classList.contains('srl-pdf-placement--top');
+      const left = placement.classList.contains('srl-pdf-placement--left');
+      const right = placement.classList.contains('srl-pdf-placement--right');
+      const fullBleed =
+        (left || right) &&
+        placement.firstElementChild?.classList.contains('srl-full-width');
       return [
         {
           placement,
           pageIndex: box.pageIndex,
           top,
           vertical: top ? content.top - trim.top : trim.bottom - content.bottom,
-          side: placement.classList.contains('srl-pdf-placement--left')
-            ? content.left - trim.left
-            : placement.classList.contains('srl-pdf-placement--right')
-              ? trim.right - content.right
-              : 0,
+          left: left || fullBleed ? content.left - trim.left : 0,
+          right: right || fullBleed ? trim.right - content.right : 0,
         },
       ];
     });
@@ -300,11 +304,19 @@ function setPlacementBleed(
     }
 
     let changed = false;
-    for (const { placement, pageIndex, top, vertical, side } of updates) {
+    for (const {
+      placement,
+      pageIndex,
+      top,
+      vertical,
+      left,
+      right,
+    } of updates) {
       const outer = outermost.get(pageIndex + ':' + top) === placement;
       for (const [edge, amount] of [
         ['vertical', outer ? vertical : 0],
-        ['side', side],
+        ['left', left],
+        ['right', right],
       ] as const) {
         const property = '--srl-pdf-placement-bleed-' + edge;
         const value = Math.max(0, amount) + 'pt';
