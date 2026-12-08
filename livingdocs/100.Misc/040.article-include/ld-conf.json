@@ -1,0 +1,9 @@
+{
+  "name": "article-include",
+  "label": "Article include",
+  "directives": {
+    "nswow-library-article": {
+      "service": "nswow-library-article"
+    }
+  }
+}

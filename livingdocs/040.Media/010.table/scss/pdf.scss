@@ -7,6 +7,18 @@ $table-cells-width-in-mm: map.get(srl.$meta, table, cells-width-in-mm);
   break-inside: avoid;
 }
 
+.srl-table--split-pages .srl-table__container {
+  overflow: visible;
+
+  > div {
+    display: block;
+  }
+}
+
+.srl-table-container--split-page {
+  min-width: 100%;
+}
+
 @if $table-cells-width-in-mm == true {
   .srl-table-container {
     width: 100%;
@@ -31,6 +43,54 @@ $table-cells-width-in-mm: map.get(srl.$meta, table, cells-width-in-mm);
   tr {
     &[class*="pagebreak"] {
       break-after: always;
+    }
+  }
+
+  th {
+    &.head_rotateleft,
+    &.head_rotatecenter,
+    &.head_rotateright {
+      height: srl.system-root-style(srl-table-rotated-head-height, 130pt);
+      padding: 0;
+      position: relative;
+      vertical-align: bottom;
+
+      > p {
+        position: absolute;
+        bottom: srl.system-root-style(srl-table-rotated-head-bottom, 6pt);
+        margin: 0;
+        transform-origin: 0 100%;
+        width: calc(
+          #{srl.system-root-style(srl-table-rotated-head-height, 130pt)} -
+          #{srl.system-root-style(srl-table-rotated-head-width-offset, 10pt)}
+        );
+        white-space: normal;
+        line-height: srl.system-root-style(srl-table-rotated-head-line-height, 1.15);
+
+        > span {
+          display: block;
+          text-align: left;
+          white-space: normal;
+        }
+      }
+    }
+
+    &.head_rotateleft > p {
+      left: srl.system-root-style(srl-table-rotated-head-left-position, 3%);
+      transform: rotate(-90deg)
+        translateY(srl.system-root-style(srl-table-rotated-head-left-translation, 100%));
+    }
+
+    &.head_rotatecenter > p {
+      left: srl.system-root-style(srl-table-rotated-head-center-position, 50%);
+      transform: rotate(-90deg)
+        translateY(srl.system-root-style(srl-table-rotated-head-center-translation, 50%));
+    }
+
+    &.head_rotateright > p {
+      left: srl.system-root-style(srl-table-rotated-head-right-position, 90%);
+      transform: rotate(-90deg)
+        translateY(srl.system-root-style(srl-table-rotated-head-right-translation, 0));
     }
   }
 

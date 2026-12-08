@@ -10,7 +10,8 @@ $image-flow-gap: map.get(srl.$spacer-margins, group, visual-media, all) or 800;
   .srl-pdf-column-container.srl-pdf-columns-3 > .srl-grid__inner > & {
     column-count: 3;
 
-    > .srl-image.srl-wide-width {
+    > .srl-wide-width:not(.srl-full-width) {
+      // The spanner occupies the row. Its content is two columns and one gap wide.
       width: calc((200% - var(--srl-pdf-column-gap, 5mm)) / 3);
     }
   }
@@ -19,11 +20,13 @@ $image-flow-gap: map.get(srl.$spacer-margins, group, visual-media, all) or 800;
     column-fill: auto;
   }
 
+  > .srl-wide-width,
+  > .srl-full-width {
+    column-span: all;
+  }
+
   > .srl-image.srl-wide-width,
   > .srl-image.srl-full-width {
-    // PDFreactor reserves the entire row for a spanner. Size the image
-    // independently so a Wide image can use two of three columns.
-    column-span: all;
     margin-bottom: srl.spacer-get($image-flow-gap);
   }
 

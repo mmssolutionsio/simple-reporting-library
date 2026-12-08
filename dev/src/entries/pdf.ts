@@ -6,6 +6,7 @@ import PDFNestedContainers from 'srl/pdf/PDFNestedContainers.ts'
 import PDFSetPageNumbers from 'srl/pdf/PDFSetPageNumbers.ts'
 import PDFPageReferenceColors from 'srl/pdf/PDFPageReferenceColors.ts'
 import PDFImageFloats from 'srl/pdf/PDFImageFloats.ts'
+import { initializeDefaultTablePageSplit } from 'srl/pdf/PDFTablePageSplit.ts'
 
 document.addEventListener('DOMContentLoaded', () => {
   const noteClass = '.srl-category-notes_group, .srl-category-notes_holding'
@@ -24,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
 })
 
 window.addEventListener('load', () => {
+  initializeDefaultTablePageSplit()
   PDFImageFloats(() => {
     new PDFNestedContainers({ selector: '.srl-nested-container' })
   })

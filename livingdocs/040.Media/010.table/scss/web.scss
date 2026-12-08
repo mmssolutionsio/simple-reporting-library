@@ -70,3 +70,39 @@ table {
     }
   }
 }
+
+.srl-table th {
+  &.head_rotateleft,
+  &.head_rotatecenter,
+  &.head_rotateright {
+    > p > span {
+      display: inline-block;
+      white-space: nowrap;
+      writing-mode: sideways-lr;
+    }
+  }
+
+  &.head_rotateleft {
+    text-align: left;
+
+    > p > span {
+      transform: translateX(
+        srl.system-root-style(srl-table-rotated-head-web-left-offset, -7px)
+      );
+    }
+  }
+
+  &.head_rotatecenter {
+    text-align: center;
+  }
+
+  &.head_rotateright {
+    text-align: right;
+
+    > p > span {
+      transform: translateX(
+        srl.system-root-style(srl-table-rotated-head-web-right-offset, 7px)
+      );
+    }
+  }
+}
