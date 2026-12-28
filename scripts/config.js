@@ -53,7 +53,7 @@ export const baseComponentsToInstall = [
   '999.Properties/reverse',
 ];
 
-export const nsWowInternalLddUrl = 'https://nswow-ld.nswow.ch/designs';
+export const nsWowInternalLddUrl = 'https://my.nswow.ch/mms-editor-designs';
 
 export default {
   packageName,
